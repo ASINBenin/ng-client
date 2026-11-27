@@ -4,7 +4,7 @@
   .module('ClientApp')
   .controller('ClientMainCtrl', [
     '$scope', '$rootScope', '$state', '$mdSidenav', '$mdMedia', '$mdDialog', '$timeout', 'gettextCatalog', 'UserService', 'AnalysisReviewService',
-    'ClientAnrService', 'StatsService', 'SystemMessageService', 'ChartService', 'toastr', '$http', '$interval', 'UserProfileService', ClientMainCtrl
+    'ClientAnrService', 'StatsService', 'SystemMessageService', 'ChartService', 'toastr', '$http', '$interval', 'UserProfileService', 'ClientCampaignsService', ClientMainCtrl
   ])
   .directive('focusMe', function($timeout) {
     return {
@@ -42,7 +42,8 @@
   * Main Controller for the Client module
   */
   function ClientMainCtrl($scope, $rootScope, $state, $mdSidenav, $mdMedia, $mdDialog, $timeout, gettextCatalog, UserService, AnalysisReviewService,
-    ClientAnrService, StatsService, SystemMessageService, ChartService, toastr, $http, $interval, UserProfileService) {
+    ClientAnrService, StatsService, SystemMessageService, ChartService, toastr, $http, $interval, UserProfileService,
+    ClientCampaignsService) {
       if (!UserService.isAuthenticated() && !UserService.reauthenticate()) {
         setTimeout(function () {
           $state.transitionTo('login');
@@ -280,8 +281,19 @@
         });
       }
 
+      // Pastille des campagnes qui attendent un rapport : le courriel peut passer inaperçu, le menu non.
+      // Un rapport ou une analyse de campagne change la liste : la pastille se relit avec le menu des analyses
+      $scope.awaitingCampaigns = ClientCampaignsService.awaitingCampaigns;
+      var updateAwaitingCampaigns = function () {
+        if ($rootScope.isAllowed('superadminfo')) {
+          ClientCampaignsService.getCampaigns();
+        }
+      };
+      updateAwaitingCampaigns();
+
       $rootScope.$on('fo-anr-changed', function () {
         updateMenuANRs();
+        updateAwaitingCampaigns();
       })
 
       // Menu ANRs preloading

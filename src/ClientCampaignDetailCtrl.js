@@ -3,20 +3,18 @@
     angular
         .module('ClientApp')
         .controller('ClientCampaignDetailCtrl', [
-            '$scope', '$rootScope', '$stateParams', '$mdDialog', 'gettextCatalog', 'toastr', 'ClientCampaignsService',
+            '$scope', '$stateParams', '$mdDialog', 'gettextCatalog', 'toastr', 'ClientCampaignsService',
             ClientCampaignDetailCtrl
         ]);
 
     /**
-     * Page of a campaign: its terms, the participation, the access to its analysis and the reports sent.
+     * Page of a campaign: its terms, the access to its analysis and the reports sent.
      */
-    function ClientCampaignDetailCtrl($scope, $rootScope, $stateParams, $mdDialog, gettextCatalog, toastr,
-                                      ClientCampaignsService) {
+    function ClientCampaignDetailCtrl($scope, $stateParams, $mdDialog, gettextCatalog, toastr, ClientCampaignsService) {
         $scope.campaign = null;
         $scope.synchronization = 'ok';
         $scope.isLoading = true;
         $scope.getProgress = ClientCampaignsService.getProgress;
-        $scope.canParticipate = ClientCampaignsService.canParticipate;
 
         $scope.loadCampaign = function () {
             $scope.isLoading = true;
@@ -28,50 +26,6 @@
                 $scope.isLoading = false;
             });
         };
-
-        $scope.participate = function (ev) {
-            if ($scope.campaign.participationStatus !== 'invited') {
-                saveParticipation();
-                return;
-            }
-
-            // L'entité lit d'abord la campagne en entier, puis décide
-            $mdDialog.show({
-                controller: ['$scope', '$mdDialog', 'campaign', ParticipationDialogCtrl],
-                templateUrl: 'views/dialogs/campaign.participate.html',
-                targetEvent: ev,
-                locals: {campaign: $scope.campaign},
-                clickOutsideToClose: false
-            }).then(saveParticipation);
-        };
-
-        function ParticipationDialogCtrl($scope, $mdDialog, campaign) {
-            $scope.campaign = campaign;
-            $scope.cancel = function () {
-                $mdDialog.cancel();
-            };
-            $scope.participate = function () {
-                $mdDialog.hide();
-            };
-        }
-
-        function saveParticipation() {
-            var campaign = $scope.campaign;
-            campaign.isSaving = true;
-            ClientCampaignsService.participate(campaign.id).then(function (data) {
-                campaign.participationStatus = data.participationStatus;
-                campaign.anrId = data.anrId;
-                $scope.reportsAnr = {id: data.anrId, label: campaign.label};
-                toastr.success(
-                    gettextCatalog.getString('Your analysis has been created.'),
-                    gettextCatalog.getString('Participation recorded')
-                );
-                $rootScope.$broadcast('fo-anr-changed');
-                $scope.manageAccess();
-            }).finally(function () {
-                campaign.isSaving = false;
-            });
-        }
 
         /**
          * The administrator chooses who else can open the analysis of the campaign.

@@ -10,12 +10,6 @@
                 isArray: false
             }
         });
-        var participationResource = $resource('api/campaigns/:id/participation', {id: '@id'}, {
-            'participate': {
-                method: 'POST'
-            }
-        });
-
         var accessResource = $resource('api/campaigns/:id/access', {id: '@id'}, {
             'get': {
                 method: 'GET'
@@ -50,8 +44,18 @@
         /**
          * Campagnes de l'entité, après synchronisation avec le BackOffice : { campaigns: [], synchronization: '' }.
          */
+        // Campagnes ouvertes qui attendent encore un rapport, affichées en pastille dans le menu ;
+        // chaque chargement de la liste les met à jour
+        var awaitingCampaigns = {count: 0};
+
         var getCampaigns = function () {
-            return campaignsResource.query().$promise;
+            return campaignsResource.query().$promise.then(function (data) {
+                awaitingCampaigns.count = data.campaigns.filter(function (campaign) {
+                    return ['inProgress', 'late'].indexOf(getProgress(campaign)) !== -1;
+                }).length;
+
+                return data;
+            });
         };
 
         /**
@@ -61,47 +65,26 @@
             return campaignsResource.get({id: id}).$promise;
         };
 
-        /**
-         * L'analyse n'est pas encore créée : l'entité n'a pas participé, ou la création a échoué.
-         */
-        function isNotStarted(campaign) {
-            return campaign.participationStatus === 'invited' || !campaign.anrId;
-        }
-
         function today() {
             return moment().format('YYYY-MM-DD');
         }
 
         /**
-         * La participation est obligatoire : la date de démarrage attendue marque seulement l'entité en retard,
-         * elle peut participer jusqu'à la fin de la campagne.
+         * La campagne s'ouvre dans l'entité à son début ; sans rapport envoyé à sa fin, l'entité est en retard.
+         * Elle peut encore envoyer son rapport jusqu'à la clôture.
          */
         var getProgress = function (campaign) {
             if (campaign.status === 'closed') {
                 return 'closed';
             }
+            if (campaign.hasReport) {
+                return 'reported';
+            }
             if (today() < campaign.startDate) {
                 return 'upcoming';
             }
-            if (isNotStarted(campaign)) {
-                return today() > campaign.responseDeadline ? 'late' : 'toStart';
-            }
 
-            return 'inProgress';
-        };
-
-        var canParticipate = function (campaign) {
-            return campaign.status !== 'closed'
-                && today() >= campaign.startDate
-                && today() <= campaign.endDate
-                && isNotStarted(campaign);
-        };
-
-        /**
-         * L'entité participe : renvoie la campagne mise à jour (statut de participation, analyse créée).
-         */
-        var participate = function (id) {
-            return participationResource.participate({id: id}, {}).$promise;
+            return today() > campaign.endDate ? 'late' : 'inProgress';
         };
 
         /**
@@ -182,10 +165,9 @@
 
         return {
             getCampaigns: getCampaigns,
+            awaitingCampaigns: awaitingCampaigns,
             getCampaign: getCampaign,
             getProgress: getProgress,
-            canParticipate: canParticipate,
-            participate: participate,
             getAccess: getAccess,
             setAccess: setAccess,
             getSubmissions: getSubmissions,

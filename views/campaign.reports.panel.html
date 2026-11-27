@@ -15,7 +15,10 @@
                     <md-tooltip md-direction="top">{{ 'Download' | translate }}</md-tooltip>
                     <md-icon>file_download</md-icon>
                 </md-button>
-                <md-button class="md-primary md-raised" ng-disabled="isLoading || isSending" ng-click="submitSigned(signedReport)">{{ 'Submit this report' | translate }}</md-button>
+                <md-button class="md-icon-button md-primary" ng-disabled="isLoading || isSending" ng-click="submitSigned(signedReport)" aria-label="{{ 'Submit this report' | translate }}">
+                    <md-tooltip md-direction="top">{{ 'Submit this report' | translate }}</md-tooltip>
+                    <md-icon>send</md-icon>
+                </md-button>
             </div>
         </div>
         <div ng-if="requiresSignature && signedReports.length === 0" layout="row" layout-align="start center" class="campaign-callout-info">
@@ -26,7 +29,11 @@
         <div ng-if="!requiresSignature" layout="column">
             <p translate>The report is generated from the analysis as it is now. Read it, then submit it: the file you read is exactly the one sent.</p>
             <div>
-                <md-button class="md-raised" ng-if="!preparedReport" ng-disabled="isLoading || isPreparing || isSending" ng-click="prepare()">{{ 'Prepare the report' | translate }}</md-button>
+                <md-button class="md-icon-button md-primary" ng-if="!preparedReport" ng-disabled="isLoading || isPreparing || isSending" ng-click="prepare()"
+                           aria-label="{{ 'Prepare the report' | translate }}">
+                    <md-tooltip md-direction="right">{{ 'Prepare the report' | translate }}</md-tooltip>
+                    <md-icon>note_add</md-icon>
+                </md-button>
             </div>
             <div ng-if="preparedReport" layout="row" layout-align="start center">
                 <md-icon style="margin: 0 12px 0 0">description</md-icon>
@@ -43,7 +50,10 @@
                     <md-tooltip md-direction="top">{{ 'Discard' | translate }}</md-tooltip>
                     <md-icon>close</md-icon>
                 </md-button>
-                <md-button class="md-primary md-raised" ng-disabled="isSending" ng-click="submitPrepared()">{{ 'Submit this report' | translate }}</md-button>
+                <md-button class="md-icon-button md-primary" ng-disabled="isSending" ng-click="submitPrepared()" aria-label="{{ 'Submit this report' | translate }}">
+                    <md-tooltip md-direction="top">{{ 'Submit this report' | translate }}</md-tooltip>
+                    <md-icon>send</md-icon>
+                </md-button>
             </div>
         </div>
     </div>

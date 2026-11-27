@@ -51,7 +51,10 @@
               ui-sref-active="active"
               ng-show="isAllowed('superadminfo')">
                 <md-icon>assignment</md-icon>
-                <p>{{ 'Campaigns' | translate }}</p>
+                <p>{{ 'Campaigns' | translate }}
+                    <span class="menu-badge" ng-if="awaitingCampaigns.count > 0"
+                          title="{{ 'Campaigns awaiting a report' | translate }}">{{ awaitingCampaigns.count }}</span>
+                </p>
             </md-list-item>
         </md-list>
 

@@ -541,20 +541,12 @@ table.md-table tbody.md-body > tr.md-row.campaign-report-old > td.md-cell {
   min-width: 180px;
   margin: 0 24px 8px 0;
 }
-.campaign-button-outlined {
-  border: 1px solid currentColor;
-}
-
 .campaign-detail-description {
   white-space: pre-line;
   overflow-wrap: anywhere;
   line-height: 1.5;
   margin-bottom: 16px;
 }
-.campaign-detail-actions .md-button {
-  margin-left: 0;
-}
-
 /* Bouton de connexion d'un fournisseur SSO : les couleurs viennent de sa configuration */
 .sso-button.md-button {
   display: inline-flex;
@@ -582,4 +574,20 @@ table.md-table tbody.md-body > tr.md-row.campaign-report-old > td.md-cell {
 }
 .sso-button-label {
   line-height: 1;
+}
+/* Pastille rouge du menu : quelque chose attend l'utilisateur */
+.menu-badge {
+  display: inline-block;
+  min-width: 18px;
+  height: 18px;
+  margin-left: 8px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background-color: #d32f2f;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+  vertical-align: middle;
 }

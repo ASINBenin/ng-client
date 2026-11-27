@@ -20,9 +20,9 @@
         <md-select aria-label="{{ 'Filter by progress' | translate }}" ng-model="filters.progress" class="campaigns-progress-select">
             <md-option value="all">{{ 'All progress states' | translate }}</md-option>
             <md-option value="upcoming">{{ 'Upcoming' | translate }}</md-option>
-            <md-option value="toStart">{{ 'To start' | translate }}</md-option>
-            <md-option value="late">{{ 'Late' | translate }}</md-option>
             <md-option value="inProgress">{{ 'Analysis in progress' | translate }}</md-option>
+            <md-option value="late">{{ 'Late' | translate }}</md-option>
+            <md-option value="reported">{{ 'Report sent' | translate }}</md-option>
             <md-option value="closed">{{ 'Closed' | translate }}</md-option>
         </md-select>
 
@@ -51,10 +51,10 @@
                     <tr md-row>
                         <th md-column><span translate>Campaign</span></th>
                         <th md-column><span translate>Start date</span></th>
-                        <th md-column><span translate>Expected start date</span></th>
                         <th md-column><span translate>End date</span></th>
                         <th md-column><span translate>Signature required</span></th>
                         <th md-column><span translate>Progress</span></th>
+                        <th md-column><span translate>Actions</span></th>
                     </tr>
                     </thead>
 
@@ -69,10 +69,15 @@
                             </div>
                         </td>
                         <td md-cell>{{ campaign.startDate | date:'dd/MM/yyyy' }}</td>
-                        <td md-cell>{{ campaign.responseDeadline | date:'dd/MM/yyyy' }}</td>
                         <td md-cell>{{ campaign.endDate | date:'dd/MM/yyyy' }}</td>
                         <td md-cell><md-icon ng-if="campaign.isSignatureRequired">check</md-icon></td>
                         <td md-cell ng-include="'views/campaign.progress.html'"></td>
+                        <td md-cell>
+                            <md-button class="md-icon-button md-primary" aria-label="{{ 'Details' | translate }}">
+                                <md-tooltip md-direction="top">{{ 'Details' | translate }}</md-tooltip>
+                                <md-icon>visibility</md-icon>
+                            </md-button>
+                        </td>
                     </tr>
                     </tbody>
                 </table>
