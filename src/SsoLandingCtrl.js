@@ -25,6 +25,8 @@
 
         var token = search.token || (window.location.href.match(/[?&]token=([^&]+)/) || [])[1];
         var uid = search.uid || (window.location.href.match(/[?&]uid=([^&]+)/) || [])[1];
+        // Relecteur venant du BO : l'analyse de la campagne à ouvrir
+        var anrId = search.anr || (window.location.href.match(/[?&]anr=([0-9]+)/) || [])[1];
 
         if (token && uid) {
           UserService.authenticateWithToken(
@@ -32,6 +34,10 @@
             decodeURIComponent(uid)
           ).then(
             function () {
+              if (anrId) {
+                $state.go('main.project.anr', {modelId: anrId});
+                return;
+              }
               redirectAfterAuth();
             },
             function (err) {

@@ -34,7 +34,7 @@
 
             <md-list-item
               ng-click="sidebarCreateNewANR($event)"
-              ng-show="isAllowed('userfo') && !clientAnrIsCreating">
+              ng-show="isAllowed('userfo') && !isAllowed('reviewer') && !clientAnrIsCreating">
                 <md-icon>add</md-icon>
                 <p>{{ 'Create a risk analysis' | translate }}</p>
             </md-list-item>

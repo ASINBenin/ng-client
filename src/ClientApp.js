@@ -145,6 +145,7 @@ function ($mdThemingProvider, $stateProvider, $urlRouterProvider, $resourceProvi
       params: {
         token: null,
         uid: null,
+        anr: null,
         error: null,
       },
     }).state('main', {
