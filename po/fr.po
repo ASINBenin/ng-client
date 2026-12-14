@@ -7712,3 +7712,70 @@ msgstr "L'analyse de la campagne sera créée à sa date de début."
 
 msgid "The analysis of the campaign could not be created yet: it is retried at each refresh."
 msgstr "L'analyse de la campagne n'a pas encore pu être créée : la création est retentée à chaque actualisation."
+
+msgid "Discussion with the campaign administrator"
+msgstr "Échanges avec l'administrateur de campagne"
+
+msgid "campaign administrator"
+msgstr "administrateur de campagne"
+
+msgid "No message on this risk."
+msgstr "Aucun message sur ce risque."
+
+msgid "Resolved"
+msgstr "Résolu"
+
+msgid "Resolved on"
+msgstr "Résolu le"
+
+msgid "Your message"
+msgstr "Votre message"
+
+msgid "Mark as resolved"
+msgstr "Marquer comme résolu"
+
+msgid "Send"
+msgstr "Envoyer"
+
+msgid "Unresolved messages with the campaign administrator"
+msgstr "Messages non résolus avec l'administrateur de campagne"
+
+msgid "All changes"
+msgstr "Tous les changements"
+
+msgid "Field changes"
+msgstr "Modifications de champs"
+
+msgid "Consequence created"
+msgstr "Conséquence créée"
+
+msgid "Consequence updated"
+msgstr "Conséquence modifiée"
+
+msgid "Consequence deleted"
+msgstr "Conséquence supprimée"
+
+msgid "Residual acceptance updated"
+msgstr "Acceptation résiduelle modifiée"
+
+msgid "Locked by the campaign administrator"
+msgstr "Bloqué par l'administrateur de campagne"
+
+msgid "Values used to compute the risk locked by"
+msgstr "Valeurs de calcul du risque bloquées par"
+
+msgid "Unlock"
+msgstr "Débloquer"
+
+msgid "Lock impacts"
+msgstr "Bloquer les impacts"
+
+msgid "Unlock impacts"
+msgstr "Débloquer les impacts"
+
+msgid "Impacts locked by"
+msgstr "Impacts bloqués par"
+
+msgid "Lock"
+msgstr "Bloquer"
+
