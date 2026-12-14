@@ -7504,24 +7504,6 @@ msgstr "Modifier le superviseur"
 #~ "Changer le propriétaire du risque réinitialisera les informations "
 #~ "d'acceptation du risque résiduel. Continuer ?"
 
-#~ msgid "All changes"
-#~ msgstr "Tous les changements"
-
-#~ msgid "Field changes"
-#~ msgstr "Changements des champs"
-
-#~ msgid "Consequence created"
-#~ msgstr "Conséquence créée"
-
-#~ msgid "Consequence updated"
-#~ msgstr "Conséquence mise à jour"
-
-#~ msgid "Consequence deleted"
-#~ msgstr "Conséquence supprimée"
-
-#~ msgid "Residual acceptance updated"
-#~ msgstr "Acceptation du risque résiduel mise à jour"
-
 #~ msgid ""
 #~ "The removal of Risk Owner will lead to the residual risk acceptance "
 #~ "decision approver removal."
